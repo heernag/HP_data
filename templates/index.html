@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+
+    <title>{{selected_hospital}} 데이터 대시보드</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+<h1>
+        {{ selected_hospital }} ·
+        {{ selected_year }} ·
+        {{ selected_region }}
+</h1>
+
+<form method="GET" class="filter-form">
+
+    
+
+    <!-- 연도별 -->
+    <select name="year" onchange="this.form.submit()">
+
+        {% for year in year_list %}
+
+        <option value="{{ year }}"
+            {% if year == selected_year %}
+                selected
+            {% endif %}
+        >
+            {{ year }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <!-- 권역별 -->
+    <select name="region" onchange="this.form.submit()">
+
+        {% for region in region_list %}
+
+        <option value="{{ region }}"
+            {% if region == selected_region %}
+                selected
+            {% endif %}
+        >
+            {{ region }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+    <!-- 병원별 -->
+    <select name="hospital" onchange="this.form.submit()">
+
+        {% for hospital in hospital_list %}
+
+        <option value="{{ hospital }}"
+            {% if hospital == selected_hospital %}
+                selected
+            {% endif %}
+        >
+            {{ hospital }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+</form>
+   
+    <div class="card-container">
+
+{% if selected_region == '전체지역' or selected_region == '수도권' %}
+<div class="card">
+    <h2>수도권</h2>
+    <p>{{ latest_su }}개</p>
+</div>
+{% endif %}
+
+{% if selected_region == '전체지역' or selected_region == '경상도' %}
+<div class="card">
+    <h2>경상도</h2>
+    <p>{{ latest_gyeong }}개</p>
+</div>
+{% endif %}
+
+{% if selected_region == '전체지역' or selected_region == '충청도' %}
+<div class="card">
+    <h2>충청도</h2>
+    <p>{{ latest_chung }}개</p>
+</div>
+{% endif %}
+
+{% if selected_region == '전체지역' or selected_region == '전라도' %}
+<div class="card">
+    <h2>전라도</h2>
+    <p>{{ latest_jeon }}개</p>
+</div>
+{% endif %}
+
+{% if selected_region == '전체지역' or selected_region == '강원도' %}
+<div class="card">
+    <h2>강원도</h2>
+    <p>{{ latest_gang }}개</p>
+</div>
+{% endif %}
+
+</div>
+<div class="chart-box">
+    <canvas id="myChart"></canvas>
+</div>
+
+
+
+<script>
+const ctx = document.getElementById('myChart');
+
+new Chart(ctx, {
+    type: '{{ chart_type }}',
+
+    data: {
+        labels: {{ chart_labels | tojson }},
+        datasets: {{ datasets | tojson }}
+    },
+
+    options: {
+        responsive: true,
+
+        plugins: {
+            legend: {
+                display: true
+            },
+
+            title: {
+                display: true,
+                text: '{{ selected_hospital }} 데이터'
+            }
+        },
+
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+</div>
+</body>
+</html>

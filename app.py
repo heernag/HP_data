@@ -8,9 +8,9 @@ import oracledb
 app = Flask(__name__)
 
 conn = oracledb.connect(
-    user='user',
-    password='password',
-    dsn='localhost:1521/XEPDB1'
+    user=,
+    password=,
+    dsn=
 )
 
 @app.route('/')
